@@ -1,169 +1,90 @@
-* {
-    padding: 0;
-    margin: 0;
-    text-decoration: none;
-}
-
-a{
-    text-decoration: none;
-}
-
-body{
+/* Ensure body doesn't cause horizontal scrolling */
+body {
     background-color: #f4f4f4;
+    overflow-x: hidden; /* Prevents content from extending beyond viewport */
 }
 
-/* Remove blue outline on focus */
-.form-control:focus {
-    outline: none !important;
-    box-shadow: none !important;
-    border-color: black;
-}
-.form-select:focus {
-    outline: none !important;
-    box-shadow: none !important;
-    border-color: black;
-}
-
-.custom-verify{
-   
-        color: inherit;
-        background-color: inherit;
-        border-color: inherit;
-        box-shadow: none;
-   
-    
-}
-
-
-
-.input-group-text {
-    border: none; /* Remove border */
-    background-color: transparent; /* Make background transparent */
-    cursor: pointer; /* Add pointer cursor */
-}
-
-.input-group-text:hover {
-    background-color: transparent !important; /* Ensure hover doesn't change background */
-    color: inherit !important; /* Ensure hover doesn't change color */
-}
-
-.custom-forget-password {
-    color: #1a1a1a; /* Set the desired color */
-    font-size: 1.01em; /* Increase the font size slightly */
-    font-weight: bold; /* Make the text bold */
-    text-decoration: none;
-}
-#exampleInputPassword1,#password{
-    border-right: none;
-}
-.h5{
-    color: rgba(0,0,0,0.4);
-}
-
-
-.form-control,.form-select {
-    border: 1px solid #E9EAEC;
-}
-
-.mb-4 h1{
-    
-font-family: DM Sans;
-font-size: 30px;
-font-weight: 700;
-line-height: 39.06px;
-text-align: left;
-
-}
-
-form{
-    padding-top: 10px;
-}
-
+/* Make container responsive */
 .container-sm {
-    max-width: 560px; /* Adjust the max-width as needed */
+    max-width: 560px;
+    width: 100%; /* Ensures it adjusts within screen */
+    padding: 15px;
 }
 
-.custom-color{
-    background: rgb(255, 255, 255);
-    padding: 50px;
-    border-radius: 5px;
-
-}
-
-.custom-verify {
-    background-color: #000000; /* Set background color to black */
-    color: #ffffff !important; /* Set text color to white and important to override Bootstrap styles */
-    border: none; /* Remove border */
-    font-size: large;
-    padding: 10px;
-}
-
-.custom-verify:hover {
-    background-color: #1a1a1a; /* Darken background color on hover */
-}
-
-.form-check{
-   
-font-family: DM Sans;
-font-size: 17px;
-font-weight: 500;
-
-
-color: #B1B5C3;
-}
-
-.custom-form-label{
-    font-family: DM Sans;
-font-size: 13px;
-font-weight: bold;
-color: #000000;
-
-
-}
-
-.row .form-label{
-    font-family: DM Sans;
-font-size: 13px;
-font-weight: 700;
-
-text-align: left;
-
-}
-
-.row input,.row select{
-    color: #5F6165;
-    
-font-family: DM Sans;
-font-size: 14px;
-font-weight: 500;
-
-
-}
-
-.custom-form{
-    min-width: 500px;
-    background-color: rgb(255, 255, 255);
-    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+/* Responsive form */
+.custom-form {
+    width: 100%;
+    max-width: 500px; /* Keeps form within screen bounds */
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
     border-radius: 10px;
-    height: auto;
+    margin: auto; /* Centers the form */
+    overflow: hidden;
 }
 
-.custom-form2{
-    width: 95%;
+/* Input fields */
+.row input, .row select {
+    width: 100%; /* Ensures they scale properly */
+    max-width: 100%;
 }
-.custom-input{
-    white-space: nowrap;
+
+/* Buttons and input groups */
+.custom-input2 button {
+    width: auto;
+    min-width: 40px;
+}
+
+/* Make it fully responsive */
+@media (max-width: 768px) {
+    .custom-form {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    .container-sm {
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .custom-verify {
+        font-size: 1rem;
+        width: 100%;
+        padding: 12px;
+    }
+
+    .custom-input2 button {
+        width: 35px;
+    }
+
+    .input-group-text {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .custom-form {
+        max-width: 95%;
+        padding: 10px;
+    }
+
+    .custom-verify {
+        background: linear-gradient(135deg, #1fc39a, #50de62); /* Gradient background */
+        color: #ffffff !important; 
+        border: none; 
+        font-size: large;
+        padding: 10px;
+    }
     
-}
+    .custom-verify:hover {
+        background: linear-gradient(135deg, #18a982, #46c957); /* Slightly darker gradient on hover */
+    }
+    
 
-.custom-input input{
-    width: 15px;
-    height: 20px;
-    margin-right: 10px;
-}
+    .h5, .custom-forget-password, .form-check {
+        font-size: 0.85rem;
+    }
 
-.custom-input2 button{
-    width: 30px;
-    background-color: #ced4cd;
-    border: 1px solid #B1B5C3;
+    .container-sm {
+        padding: 5px;
+    }
 }
