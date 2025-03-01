@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import All_features from '../pages/All_features.jsx';
 import { motion, AnimatePresence } from 'framer-motion';
 import "../styles/css/navbar.css";
+import { useNavigate } from "react-router-dom";
+
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -9,6 +11,8 @@ const Navbar = () => {
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const toggleFeatures = () => setShowFeatures(!showFeatures);
+
+  const navigate = useNavigate();
 
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top">
@@ -38,8 +42,8 @@ const Navbar = () => {
             </button>
           </li>
           <div className='Authentication'>
-            <button className='login'>Login</button>
-            <button className='signup'>Signup</button>
+            <button className='login' onClick={() => navigate("/login")}>Login</button>
+            <button className='signup' onClick={() => navigate("/signup")}>Signup</button>
           </div>
         </ul>
       </div>

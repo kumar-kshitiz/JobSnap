@@ -13,6 +13,7 @@ import AiResume from "./pages/AiResume";
 import LoginForm from "./pages/LoginForm";
 import SignUpForm from "./pages/SignUpForm";
 
+
 function App() {
   const [apiData, setApiData] = useState("");
 
@@ -26,6 +27,7 @@ function App() {
 
   return (
     <BrowserRouter>
+    
       <Routes>
         <Route path="/" element={<Auth />} />
         <Route path="/home" element={<Home apiData={apiData} />} />

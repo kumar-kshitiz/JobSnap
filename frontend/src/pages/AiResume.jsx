@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Navbar from "../layouts/Navbar.jsx";
 
 const AiResume = () => {
   const [jobDesc, setJobDesc] = useState(null);
@@ -41,6 +42,7 @@ const AiResume = () => {
   };
 
   return (
+    
     <div className="container mt-5">
       <div className="card p-4 shadow-lg">
         <h2 className="text-center">Upload Job Description & Resume</h2>

@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import "../styles/css/features.css";
+import { useNavigate } from "react-router-dom";
 import { ClipboardList, Search, Briefcase, Users, Calendar, BarChart2, Edit, Chrome } from "lucide-react";
 
 const All_features = () => {
+  const navigate = useNavigate();
   return (
     <div className="relative">
       <div className="absolute left-0 mt-2 w-96 bg-white shadow-lg rounded-lg p-4 grid grid-cols-2 gap-4">
@@ -23,6 +25,7 @@ const All_features = () => {
                 className="flex items-center cursor-pointer"
                 whileHover={{ scale: 1.05, x: 5 }}
                 transition={{ type: "spring", stiffness: 300 }}
+                onClick={() => navigate(item.path)}
               >
                 <item.icon className="w-4 h-4 mr-2" /> {item.text}
               </motion.li>
