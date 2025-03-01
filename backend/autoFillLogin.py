@@ -17,7 +17,7 @@ def read_job_data(file_path):
     return job_listings
 
 # Example usage
-job_listings = read_job_data("jobs.xlsx")
+job_listings = read_job_data("filtered_jobs.xlsx")
 
 edge_driver_path =  "C:\\Users\\stmku\\OneDrive\\Desktop\\coldoc\\job snap\\edgedriver_win64\\msedgedriver.exe"
 
