@@ -1,85 +1,106 @@
+from bs4 import BeautifulSoup
+import requests
 import pandas as pd
 from pymongo import MongoClient
-from bson import ObjectId
 
-def filter_jobs_xlsx(profile_id):
-    """
-    1) Connects to MongoDB and loads the user's profile from 'profiles' collection.
-    2) Reads 'jobs.xlsx' (output of timesjobs.py).
-    3) Filters rows based on city, role, and skills from the user's profile.
-    4) Writes the filtered rows to 'filtered_jobs.xlsx'.
-    """
+def main():
+    email = input("Enter your email ID: ")  # Get user's email
+    max_jobs = int(input("Enter the number of jobs to scrape: "))  # Get max job count
 
-    # 1) Connect to MongoDB
+    # Fetch user profile based on email
+    profile = get_user_profile(email)
+    if not profile:
+        print("Profile not found. Please register in the system.")
+        return
+    
+    df = getting_data(max_jobs)
+    saving_data(df)
+
+    # Filter jobs immediately based on profile details
+    filter_jobs_xlsx(profile)
+
+def get_user_profile(email):
+    """Fetch user profile from MongoDB using email."""
     client = MongoClient("mongodb://localhost:27017/")
-    db = client['jobsnap']  # Adjust if your DB name is different
+    db = client['jobsnap']
     profiles_collection = db['profiles']
 
-    # 2) Fetch the user profile
-    profile = profiles_collection.find_one({"_id": ObjectId(profile_id)})
-    if not profile:
-        raise ValueError("Profile not found in DB")
+    profile = profiles_collection.find_one({"personal.email": email})
+    return profile  # Returns None if not found
 
-    # We'll assume user data is in profile["personal"] sub-document
-    personal = profile.get("personal", {})
-    user_city = personal.get("city", "").lower()
-    user_role = personal.get("role", "").lower()
-    user_skills = personal.get("skills", [])  # e.g. ["python", "django"]
-    user_skills_set = set(skill.lower() for skill in user_skills)
+def getting_data(max_jobs):
+    """Scrape jobs from TimesJobs."""
+    df_list = []
+    jobs_scraped = 0
+    n = 1
 
-    # 3) Read the 'jobs.xlsx' file from timesjobs.py
+    while jobs_scraped < max_jobs:
+        url = f'https://www.timesjobs.com/candidate/job-search.html?from=submit&actualTxtKeywords=python&searchBy=0&rdoOperator=OR&searchType=personalizedSearch&luceneResultSize=25&postWeek=60&txtKeywords=python&pDate=I&sequence={n}&startPage=1'
+        
+        headers = {"User-Agent": "Mozilla/5.0"}
+        html_text = requests.get(url, headers=headers).text
+        soup = BeautifulSoup(html_text, 'lxml')
+
+        jobs = soup.find_all('li', class_='clearfix job-bx wht-shd-bx')
+        if not jobs:
+            print("No more jobs found.")
+            break
+
+        for job in jobs:
+            if jobs_scraped >= max_jobs:
+                break
+
+            name = job.find('h2').text.strip()
+            company = job.find('h3', class_="joblist-comp-name").text.strip()
+            location_tag = job.find('li', class_='srp-zindex location-tru')
+            location = location_tag.get_text(strip=True) if location_tag else "Not Available"
+            
+            skills = job.find('div', class_="srp-skills")
+            skills = skills.text.strip() if skills else "Not Available"
+            link = job.header.h2.a['href']
+
+            # Extract experience
+            experience_tag = job.find('ul', class_='top-jd-dtl mt-16 clearfix').find_all('li')[1]
+            experience = experience_tag.get_text(strip=True) if experience_tag else "Not Available"
+
+            # Extract salary
+            salary_tag = job.find('ul', class_='top-jd-dtl mt-16 clearfix').find_all('li')[2]
+            salary = salary_tag.get_text(strip=True) if salary_tag else "Not Available"
+
+            df_list.append({'Position': name, 'Company': company, 'Location': location, 'Skills': skills,
+                            'Experience': experience, 'Salary': salary, 'Link': link})
+            jobs_scraped += 1
+
+        n += 1
+        print(f"Jobs scraped so far: {jobs_scraped}")
+
+    return pd.DataFrame(df_list)
+
+def saving_data(df):
+    """Save the scraped jobs to an Excel file."""
+    df.to_excel('jobs.xlsx', sheet_name='data', index=False)
+    print("Jobs saved as 'jobs.xlsx'.")
+
+def filter_jobs_xlsx(profile):
+    """Filter jobs based on the user's profile information."""
+    user_city = profile.get("personal", {}).get("city", "").lower()
+    user_role = profile.get("personal", {}).get("role", "").lower()
+    user_skills = set(skill.lower() for skill in profile.get("personal", {}).get("skills", []))
+
     df = pd.read_excel("jobs.xlsx")
 
-    # 4) Define the filter logic
     def matches_user(row):
         row_city = str(row.get("Location", "")).lower()
         row_position = str(row.get("Position", "")).lower()
-        row_skills_str = str(row.get("Skills", "")).lower()
+        row_skills = set(map(str.lower, str(row.get("Skills", "")).split(',')))
 
-        # Check city
-        if user_city and user_city not in row_city:
-            return False
+        return (not user_city or user_city in row_city) and \
+               (not user_role or user_role in row_position) and \
+               (not user_skills or user_skills & row_skills)
 
-        # Check role
-        if user_role and user_role not in row_position:
-            return False
-
-        # Check skills
-        if user_skills:
-            row_skills_list = [skill.strip() for skill in row_skills_str.split(',')]
-            row_skills_set = set(s.lower() for s in row_skills_list)
-            # "any" approach: require at least one skill in common
-            if not any(s in row_skills_set for s in user_skills_set):
-                return False
-
-        return True
-
-    # Filter DataFrame
     filtered_df = df[df.apply(matches_user, axis=1)]
+    filtered_df.to_excel("filtered_jobs.xlsx", index=False)
+    print(f"Filtered jobs saved as 'filtered_jobs.xlsx' with {len(filtered_df)} results.")
 
-    # 5) Write the filtered results to 'filtered_jobs.xlsx'
-    output_file = "filtered_jobs.xlsx"
-    filtered_df.to_excel(output_file, index=False)
-    print(f"Filtered Excel saved to '{output_file}' with {len(filtered_df)} rows.")
-
-    return filtered_df  # Return DataFrame if needed
-
-# -----------------------------------------
-# Optional: run directly from the command line
-# -----------------------------------------
-if __name__ == "__main__":
-    # Example usage: python filter_jobs.py
-    # Then it will prompt for a profile_id
-    import sys
-
-    if len(sys.argv) < 2:
-        print("Usage: python filter_jobs.py <profile_id>")
-        sys.exit(1)
-
-    profile_id = sys.argv[1]
-    try:
-        df_result = filter_jobs_xlsx(profile_id)
-    except ValueError as e:
-        print("Error:", e)
-    except Exception as ex:
-        print("Unexpected error:", ex)
+if __name__ == '__main__':
+    main()
