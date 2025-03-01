@@ -11,7 +11,7 @@ const All_features = () => {
           <h3 className="text-gray-500 font-semibold mb-2">Better resumes & cover letters</h3>
           <ul className="space-y-2">
             {[
-              { icon: ClipboardList, text: "AI Resume Builder" },
+              { icon: ClipboardList, text: "AI Resume Builder", path: "/ai-resume" },
               { icon: Search, text: "Resume Checker" },
               { icon: Edit, text: "AI Cover Letters" },
               { icon: ClipboardList, text: "Resume Summary Generator" },

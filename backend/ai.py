@@ -50,6 +50,15 @@ def modify_resume_with_ai(job_desc, resume_text):
     - Ensure the resume follows an ATS-friendly format.
     - If any essential section (such as Soft Skills, Hard Skills, Strengths, or Weaknesses) is missing, add it.
 
+    Return the output as a structured JSON list:
+    [
+        {{"type": "heading", "text": "Work Experience"}},
+        {{"type": "normal", "text": "Software Engineer at XYZ Company, 2022-2024"}},
+        {{"type": "newsection", "text": "Projects"}}
+    ]
+    Each entry must have a "type" (`heading`, `normal`, or `newsection`) and a "text" field.
+    Do not add extra formatting or explanations.
+
     *Job Description:*
     {job_desc}
 
@@ -93,55 +102,66 @@ def modify_resume_with_ai(job_desc, resume_text):
         return "AI API not responding"
 
 
+import json
+
+import json
+
 def save_to_pdf(text, output_pdf):
-    """Save modified text into a new PDF with proper word wrapping and bold headings."""
+    """Save structured JSON text into a PDF with proper formatting, ensuring no overlap."""
     if not text.strip():
         print("❌ Error: No text provided to save in PDF.")
         return
 
     try:
-        # Ensure directory exists
-        output_dir = os.path.dirname(output_pdf)
-        if output_dir and not os.path.exists(output_dir):
-            os.makedirs(output_dir)  # Create the missing directory
+        structured_data = json.loads(text)  # Parse AI JSON response
 
         doc = fitz.open()
         page = doc.new_page()
-        font_size = 12
+        font_size = 10
         bold_font = "times-bold"
         regular_font = "times-roman"
-
+        page_width = page.rect.width  # Get full page width
         y = 50  # Initial vertical position
 
-        text_blocks = text.split("\n")
-        for block in text_blocks:
-            block = block.strip()
-            if not block:
+        for i, entry in enumerate(structured_data):
+            text_type = entry.get("type", "normal")
+            text_content = entry.get("text", "").strip()
+            if not text_content:
                 continue
 
-            is_heading = len(block.split()) <= 5 or block.endswith(":")  # Identify headings
-            page.insert_text(
-                (50, y), block,
-                fontsize=14 if is_heading else font_size,
-                fontname=bold_font if is_heading else regular_font
-            )
-            y += 20  # Move to next line
+            if text_type in ["heading", "newsection"]:
+                # **Ensure text does not overlap previous content**
+                if y + 40 > 750:  # If not enough space for heading, move to a new page
+                    page = doc.new_page()
+                    y = 50  
 
-            if y > 750:  # Avoid text overflow, create a new page
+                y += 15  # Extra space before the line
+                page.draw_line((50, y), (page_width - 50, y))  # Full-width horizontal line
+                y += 20  # Extra space after the line
+
+                page.insert_text((50, y), text_content, fontsize=14, fontname=bold_font)
+                y += 30  # Move down after heading
+            elif text_type == "normal":
+                wrapped_text = "\n".join(wrap(text_content, width=80))  # Wrap text properly
+
+                # **If the wrapped text exceeds the line, move it below the line**
+                if i > 0 and structured_data[i - 1].get("type") in ["heading", "newsection"]:
+                    y += 10  # Add space before normal text to separate it
+
+                page.insert_text((50, y), wrapped_text, fontsize=10, fontname=regular_font)
+                y += 15 * (wrapped_text.count("\n") + 1)  # Adjust based on wrapped lines
+
+            if y > 750:  # Handle page overflow properly
                 page = doc.new_page()
-                y = 50
+                y = 50  # Reset y position for new page
 
         doc.save(output_pdf)
         doc.close()
-
-        # ✅ Verify if the file was created
-        if os.path.exists(output_pdf):
-            print(f"✅ Updated resume saved successfully: {output_pdf}")
-        else:
-            print(f"❌ Error: File was not created at {output_pdf}")
+        print(f"✅ Updated resume saved successfully: {output_pdf}")
 
     except Exception as e:
         print(f"❌ Error saving PDF: {e}")
+
 
 
 
@@ -162,9 +182,17 @@ def process_pdfs(job_desc_pdf, resume_pdf, output_pdf):
         return
 
     print("🔹 Sending data to AI for enhancement...")
-    improved_resume = modify_resume_with_ai(job_desc, resume_text)
+    improved_resume_json = modify_resume_with_ai(job_desc, resume_text)
+
+    try:
+        structured_data = json.loads(improved_resume_json)  # Ensure valid JSON
+        save_to_pdf(improved_resume_json, output_pdf)
+    except json.JSONDecodeError:
+        print("❌ Error: AI returned invalid JSON. Saving as plain text instead.")
+        save_to_pdf(improved_resume_json, output_pdf)
+
     
-    if not improved_resume or "AI API not responding" in improved_resume:
+    if not improved_resume_json or "AI API not responding" in improved_resume_json:
         print("❌ Error: AI failed to generate an improved resume. Writing fallback message to PDF.")
     
-    save_to_pdf(improved_resume, output_pdf)
+    save_to_pdf(improved_resume_json, output_pdf)
