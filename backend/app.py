@@ -2,6 +2,8 @@
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 import os
+import subprocess
+
 from bson import ObjectId
 import pandas as pd
 from ai import process_pdfs
@@ -28,6 +30,25 @@ users_collection = db['users']
 # -------------------------
 # 1) AI Resume Upload/Processing Endpoints
 # -------------------------
+scripts = {
+    "Job": "filter_jobs.py",
+    "Automate": "Excel_extract.py",
+    "Profile": "profile_script.py",
+    "Track": "track_script.py"
+}
+
+@app.route('/run/<feature>', methods=['GET'])
+def run_script(feature):
+    if feature in scripts:
+        try:
+            # Run the respective script
+            subprocess.run(["python", scripts[feature]], check=True)
+            return jsonify({"message": f"{feature} script ran successfully!"}), 200
+        except subprocess.CalledProcessError as e:
+            return jsonify({"error": f"Failed to run {feature} script", "details": str(e)}), 500
+    else:
+        return jsonify({"error": "Invalid feature name"}), 400
+    
 @app.route('/api/upload', methods=['POST'])
 def upload_files():
     """
