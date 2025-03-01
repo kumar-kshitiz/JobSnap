@@ -2,17 +2,16 @@
 import React, { useState, useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import axios from "axios";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Home from "./pages/Home";         // or a placeholder
-import Auth from "./pages/Auth";         // or a placeholder
-import JobPage from "./pages/Jobpage";   // if you created a job scraping UI
+import Home from "./pages/Home";
+import Auth from "./pages/Auth";
+import JobPage from "./pages/Jobpage";
 import ProfilePage from "./pages/ProfilePage";
 import TrackPage from "./pages/TrackPage";
-import AiResume from "./pages/AiResume"; 
+import AiResume from "./pages/AiResume";
 import LoginForm from "./pages/LoginForm";
 import SignUpForm from "./pages/SignUpForm";
-
 
 function App() {
   const [apiData, setApiData] = useState("");
@@ -26,8 +25,7 @@ function App() {
   }, []);
 
   return (
-    <HashRouter>
-    
+    <BrowserRouter>
       <Routes>
         <Route path="/" element={<Auth />} />
         <Route path="/home" element={<Home apiData={apiData} />} />
@@ -38,7 +36,7 @@ function App() {
         <Route path="/login" element={<LoginForm />} />
         <Route path="/signup" element={<SignUpForm />} />
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 
