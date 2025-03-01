@@ -4,7 +4,7 @@ import ReactDOM from "react-dom/client";
 import axios from "axios";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Home from "./pages/Home";         // or a placeholder
+import Home from "./pages/Auth";         // or a placeholder
 import Auth from "./pages/Auth";         // or a placeholder
 import JobPage from "./pages/Jobpage";   // if you created a job scraping UI
 import ProfilePage from "./pages/ProfilePage";
