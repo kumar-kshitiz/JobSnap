@@ -9,7 +9,7 @@ const Home = ({ apiData }) => {
   // Define the mapping of items to routes
   const routes = {
     Job: "/job",
-    AI: "/ai",
+    AI: "/ai-resume",
     Profile: "/profile",
     Track: "/track",
   };
@@ -26,11 +26,8 @@ const Home = ({ apiData }) => {
         ))}
       </div>
 
-      {/* Display API Data from Flask */}
-      <div className="api-data">
-        <h3>Flask API Response:</h3>
-        <p>{apiData ? apiData : "Loading data from Flask..."}</p>
-      </div>
+      
+      
     </div>
   );
 };
