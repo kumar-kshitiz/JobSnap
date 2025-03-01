@@ -1,65 +1,128 @@
-@media (max-width: 768px) {
-    .custom-form {
-        min-width: 90%; /* Adjust width for smaller screens */
-        padding: 20px;
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  /* Form container */
+  .form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 10px;
+  }
+  
+  /* Form box */
+  .form-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+  
+  /* Logo */
+  .logo-container {
+    margin-bottom: 15px;
+  }
+  .logo {
+    max-width: 180px;
+  }
+  
+  /* Title */
+  .form-title {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  
+  /* Sign-up link */
+  .signup-link {
+    font-size: 16px;
+    color: #007bff;
+    text-decoration: none;
+  }
+  .signup-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Form fields */
+  .form-group {
+    text-align: left;
+    margin-bottom: 15px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+  
+  /* Password visibility toggle */
+  .password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .password-toggle {
+    position: absolute;
+    right: 10px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+  }
+  
+  /* Remember me & forgot password */
+  .form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .forgot-password {
+    color: #007bff;
+    text-decoration: none;
+  }
+  .forgot-password:hover {
+    text-decoration: underline;
+  }
+  
+  /* Sign-in button */
+  .form-button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .form-button:hover {
+    background: #0056b3;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 500px) {
+    .form-box {
+      padding: 20px;
     }
-
-    .custom-form2 {
-        width: 100%;
+    .form-input {
+      font-size: 14px;
     }
-
-    .container {
-        min-width: auto;
-        width: 100%;
-        padding: 15px;
+    .password-toggle {
+      font-size: 16px;
     }
-
-    .custom-input2 button {
-        width: 40px; /* Increase button width for better tapability */
-    }
-
-    .custom-verify {
-        font-size: 1rem;
-        padding: 12px;
-    }
-
-    .custom-forget-password {
-        font-size: 0.9rem;
-    }
-
-    .h5 {
-        font-size: 1rem;
-    }
-
-    .form-check {
-        font-size: 0.9rem;
-    }
-
-    .input-group-text {
-        padding: 8px; /* Adjust icon button size */
-    }
-}
-
-@media (max-width: 576px) {
-    .custom-form {
-        min-width: 95%;
-        padding: 15px;
-    }
-
-    .custom-verify {
-        font-size: 0.9rem;
-        padding: 10px;
-    }
-
-    .custom-forget-password {
-        font-size: 0.85rem;
-    }
-
-    .h5 {
-        font-size: 0.9rem;
-    }
-
-    .form-check {
-        font-size: 0.85rem;
-    }
-}
+  }
+  

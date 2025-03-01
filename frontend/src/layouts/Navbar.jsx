@@ -34,10 +34,10 @@ const Navbar = () => {
         <ul className="navbar-nav">
           
           
-          <div className='Authentication'>
+          {/* <div className='Authentication'>
             <button className='login' onClick={() => navigate("/login")}>Login</button>
             <button className='signup' onClick={() => navigate("/signup")}>Signup</button>
-          </div>
+          </div> */}
         </ul>
       </div>
 

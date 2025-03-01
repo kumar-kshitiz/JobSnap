@@ -8,6 +8,7 @@ body {
     justify-content: center;
     font-family: Arial, sans-serif;
     color: black;
+    background: linear-gradient(to center, #259c00, #ffffff);
   }
   
   /* Subtle animated dots */
@@ -43,4 +44,60 @@ body {
   .background span:nth-child(3) { top: 70%; left: 50%; animation-duration: 5s; }
   .background span:nth-child(4) { top: 20%; left: 80%; animation-duration: 6s; }
   .background span:nth-child(5) { top: 80%; left: 30%; animation-duration: 7s; }
+  
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+  }
+  
+  .title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: rgb(255, 255, 255);
+  }
+  
+  .loginsignupbuttons {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .btn {
+    display: flex;         /* Flexbox enable karega */
+    align-items: center;   /* Vertically center */
+    justify-content: center; /* Horizontally center */
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    text-transform: uppercase;
+    min-width: 120px;  /* Button ka size ensure karne ke liye */
+    height: 50px;      /* Consistent height ke liye */
+    text-align: center;
+  }
+  
+  
+  .login {
+    background-color: #006fe7;
+    color: rgb(34, 215, 24);
+  }
+  
+  .login:hover {
+    background-color: #0056b3;
+  }
+  
+  .signup {
+    background-color: #28a745;
+    color: white;
+  }
+  
+  .signup:hover {
+    background-color: #1e7e34;
+  }
   

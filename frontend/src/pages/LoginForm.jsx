@@ -25,11 +25,8 @@ const LoginForm = () => {
       const data = await response.json();
 
       if (response.ok) {
-        alert(data.message); // "Login successful"
-
-        // Redirect to "/home" after successful login
+        alert(data.message); 
         navigate("/home");   
-        
       } else {
         alert(data.error || "Login failed");
       }
@@ -40,79 +37,49 @@ const LoginForm = () => {
   };
 
   return (
-    <div className="d-flex justify-content-center align-items-center custom-form">
-      <div className="container p-4" style={{ minWidth: "500px" }}>
-        <div className="text-center mb-3">
-          <img
-            src="./images/logo.png"
-            alt="Logo"
-            className="img-fluid"
-            style={{ maxWidth: "250px" }}
-          />
+    <div className="form-container">
+      <div className="form-box">
+        <div className="logo-container">
+          <img src="./images/logo.png" alt="Logo" className="logo" />
         </div>
-        <div className="mb-6 text-center">
-          <h1 className="h3 mb-3">Get started</h1>
-          <Link to="/signup" className="h5" style={{ textDecoration: "none" }}>
-            Sign Up?
-          </Link>
-        </div>
+        <h1 className="form-title">Get started</h1>
+        <Link to="/signup" className="signup-link">Sign Up?</Link>
 
-        <form className="custom-form2" onSubmit={handleSubmit}>
-          <div className="mb-3">
-            <label htmlFor="exampleInputEmail1" className="form-label">
-              Email address
-            </label>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>Email address</label>
             <input
               type="email"
-              className="form-control"
-              id="exampleInputEmail1"
+              className="form-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
-          <div className="mb-3">
-            <label htmlFor="exampleInputPassword1" className="form-label">
-              Password
-            </label>
-            <div className="input-group custom-input2">
+          <div className="form-group">
+            <label>Password</label>
+            <div className="password-wrapper">
               <input
                 type={passwordVisible ? "text" : "password"}
-                className="form-control"
-                id="exampleInputPassword1"
+                className="form-input"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
-              <button
-                className="btn btn-outline-secondary input-group-text"
-                type="button"
-                onClick={togglePasswordVisibility}
-              >
-                <i className={`bi ${passwordVisible ? "bi-eye-slash" : "bi-eye"}`}></i>
+              <button type="button" className="password-toggle" onClick={togglePasswordVisibility}>
+                {passwordVisible ? "🙈" : "👁️"}
               </button>
             </div>
           </div>
-          <div className="d-flex justify-content-between mb-3">
-            <div className="form-check custom-input">
-              <input
-                type="checkbox"
-                className="form-check-input"
-                id="exampleCheck1"
-              />
-              <label className="form-check-label" htmlFor="exampleCheck1">
-                Remember me
-              </label>
-            </div>
-            <div>
-              <a href="#" className="custom-forget-password">
-                Forget your password?
-              </a>
-            </div>
+
+          <div className="form-options">
+            <label>
+              <input type="checkbox" /> Remember me
+            </label>
+            <Link to="#" className="forgot-password">Forgot your password?</Link>
           </div>
-          <button type="submit" className="btn btn-primary w-100 custom-verify">
-            Sign-in
-          </button>
+
+          <button type="submit" className="form-button">Sign-in</button>
         </form>
       </div>
     </div>
