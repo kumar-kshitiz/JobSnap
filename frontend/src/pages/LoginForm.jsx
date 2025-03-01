@@ -21,11 +21,15 @@ const LoginForm = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+
       const data = await response.json();
 
       if (response.ok) {
         alert(data.message); // "Login successful"
-        navigate("/features");   // or wherever you want
+
+        // Redirect to "/home" after successful login
+        navigate("/home");   
+        
       } else {
         alert(data.error || "Login failed");
       }

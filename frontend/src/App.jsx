@@ -2,9 +2,9 @@
 import React, { useState, useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import axios from "axios";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 
-import Home from "./pages/Auth";         // or a placeholder
+import Home from "./pages/Home";         // or a placeholder
 import Auth from "./pages/Auth";         // or a placeholder
 import JobPage from "./pages/Jobpage";   // if you created a job scraping UI
 import ProfilePage from "./pages/ProfilePage";
@@ -26,7 +26,7 @@ function App() {
   }, []);
 
   return (
-    <BrowserRouter>
+    <HashRouter>
     
       <Routes>
         <Route path="/" element={<Auth />} />
@@ -38,7 +38,7 @@ function App() {
         <Route path="/login" element={<LoginForm />} />
         <Route path="/signup" element={<SignUpForm />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

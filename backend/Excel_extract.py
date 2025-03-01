@@ -46,7 +46,7 @@ def process_job_entry(job, index, output_dir, base_resume):
     autofill_registration(job["Link"], output_pdf)
 
 def autofill_registration(link, resume_path):
-    edge_driver_path = "D:\\Vinu\\Downloads\\edgedriver_win64\\msedgedriver.exe"
+    edge_driver_path = "C:\\Users\\vedan\\JobSnap\\backend\\msedgedriver.exe"
     service = Service(edge_driver_path)
     options = webdriver.EdgeOptions()
     options.add_argument("--start-maximized")
@@ -111,7 +111,7 @@ def autofill_registration(link, resume_path):
         resume_input.send_keys(resume_path)
         print("✅ Resume uploaded successfully!")
 
-        time.sleep(10)  # Allow form submission manually if needed
+        time.sleep(30)  # Allow form submission manually if needed
 
     except Exception as e:
         print(f"❌ Error: {e}")
