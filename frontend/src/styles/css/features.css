@@ -1,0 +1,21 @@
+/* Remove default list styling */
+ul {
+    list-style: none; /* Removes bullet points */
+    padding: 0;
+    margin: 0;
+  }
+  
+  /* Ensure list items align properly */
+  ul li {
+    display: flex;
+    align-items: center;
+    padding: 5px 0; /* Adds spacing between items */
+    cursor: pointer;
+    transition: transform 0.06s ease-in-out;
+  }
+  
+  /* Hover Effect */
+  ul li:hover {
+    transform: translateX(5px); /* Moves slightly to the right */
+  }
+  

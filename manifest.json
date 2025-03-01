@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "Jobsnap",
+    "version": "1.0",
+    "description": "An extension to load a website inside Chrome.",
+    "action": {
+      "default_popup": "popup.html"
+    },
+    "permissions": [
+      "activeTab"
+    ]
+  }
+  

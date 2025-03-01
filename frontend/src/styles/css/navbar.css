@@ -1,0 +1,30 @@
+.signup{
+    background: linear-gradient(135deg, #1fc39a, #50de62); 
+    border: 2px solid transparent;
+    border-radius:1.875rem;
+    height:2.5rem;
+    width:5rem;
+    margin-left:20px;
+  }
+  .signup:hover{
+    color:white;
+    transform: translateY(-1.1px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+  }
+  .login{
+    /* background: linear-gradient(135deg, #1fc39a, #50de62);  */
+    color:black;
+    border-radius:1.875rem;
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(45deg, #1fc39a, #50de62) border-box;
+    height:2.5rem;
+    width:5rem;
+  }
+  .login:hover{
+    background: linear-gradient(135deg, #1fc39a, #50de62); 
+    color:white;
+    border-radius:1.875rem;
+    transform: translateY(-1.1px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+  }

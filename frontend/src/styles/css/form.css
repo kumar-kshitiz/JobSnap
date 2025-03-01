@@ -1,0 +1,169 @@
+* {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+a{
+    text-decoration: none;
+}
+
+body{
+    background-color: #f4f4f4;
+}
+
+/* Remove blue outline on focus */
+.form-control:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: black;
+}
+.form-select:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: black;
+}
+
+.custom-verify{
+   
+        color: inherit;
+        background-color: inherit;
+        border-color: inherit;
+        box-shadow: none;
+   
+    
+}
+
+
+
+.input-group-text {
+    border: none; /* Remove border */
+    background-color: transparent; /* Make background transparent */
+    cursor: pointer; /* Add pointer cursor */
+}
+
+.input-group-text:hover {
+    background-color: transparent !important; /* Ensure hover doesn't change background */
+    color: inherit !important; /* Ensure hover doesn't change color */
+}
+
+.custom-forget-password {
+    color: #1a1a1a; /* Set the desired color */
+    font-size: 1.01em; /* Increase the font size slightly */
+    font-weight: bold; /* Make the text bold */
+    text-decoration: none;
+}
+#exampleInputPassword1,#password{
+    border-right: none;
+}
+.h5{
+    color: rgba(0,0,0,0.4);
+}
+
+
+.form-control,.form-select {
+    border: 1px solid #E9EAEC;
+}
+
+.mb-4 h1{
+    
+font-family: DM Sans;
+font-size: 30px;
+font-weight: 700;
+line-height: 39.06px;
+text-align: left;
+
+}
+
+form{
+    padding-top: 10px;
+}
+
+.container-sm {
+    max-width: 560px; /* Adjust the max-width as needed */
+}
+
+.custom-color{
+    background: rgb(255, 255, 255);
+    padding: 50px;
+    border-radius: 5px;
+
+}
+
+.custom-verify {
+    background-color: #000000; /* Set background color to black */
+    color: #ffffff !important; /* Set text color to white and important to override Bootstrap styles */
+    border: none; /* Remove border */
+    font-size: large;
+    padding: 10px;
+}
+
+.custom-verify:hover {
+    background-color: #1a1a1a; /* Darken background color on hover */
+}
+
+.form-check{
+   
+font-family: DM Sans;
+font-size: 17px;
+font-weight: 500;
+
+
+color: #B1B5C3;
+}
+
+.custom-form-label{
+    font-family: DM Sans;
+font-size: 13px;
+font-weight: bold;
+color: #000000;
+
+
+}
+
+.row .form-label{
+    font-family: DM Sans;
+font-size: 13px;
+font-weight: 700;
+
+text-align: left;
+
+}
+
+.row input,.row select{
+    color: #5F6165;
+    
+font-family: DM Sans;
+font-size: 14px;
+font-weight: 500;
+
+
+}
+
+.custom-form{
+    min-width: 500px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    border-radius: 10px;
+    height: auto;
+}
+
+.custom-form2{
+    width: 95%;
+}
+.custom-input{
+    white-space: nowrap;
+    
+}
+
+.custom-input input{
+    width: 15px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.custom-input2 button{
+    width: 30px;
+    background-color: #ced4cd;
+    border: 1px solid #B1B5C3;
+}
