@@ -25,7 +25,7 @@ const LoginForm = () => {
 
       if (response.ok) {
         alert(data.message); // "Login successful"
-        navigate("/home");   // or wherever you want
+        navigate("/features");   // or wherever you want
       } else {
         alert(data.error || "Login failed");
       }
