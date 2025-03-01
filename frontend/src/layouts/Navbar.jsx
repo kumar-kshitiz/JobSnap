@@ -33,14 +33,7 @@ const Navbar = () => {
       <div className={`collapse navbar-collapse ${isMenuOpen ? 'show' : ''}`} id="navbarNavDropdown">
         <ul className="navbar-nav">
           
-          <li className="nav-item dropdown">
-            <button 
-              className="nav-link btn btn-link dropdown-toggle" 
-              onClick={toggleFeatures}
-            >
-              Features
-            </button>
-          </li>
+          
           <div className='Authentication'>
             <button className='login' onClick={() => navigate("/login")}>Login</button>
             <button className='signup' onClick={() => navigate("/signup")}>Signup</button>
