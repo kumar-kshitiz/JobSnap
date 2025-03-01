@@ -67,9 +67,11 @@ def getting_data(max_jobs):
                 expected_salary = "Not Available"
 
             try:
-                job_link = job.find_element(By.TAG_NAME, "h2").find_element(By.TAG_NAME, "a").get_attribute("href")
+                job_link = job.get_attribute("onclick").split(',')[1].replace('"', '').strip()
+                job_link = job_link.replace("\\/", "/")  # Fix escaping
             except:
                 job_link = "Not Available"
+
 
 
             df_list.append({
