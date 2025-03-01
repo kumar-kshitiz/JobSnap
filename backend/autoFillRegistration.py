@@ -20,7 +20,7 @@ def read_job_data(file_path):
 
 # Example usage
 job_listings = read_job_data("filtered_jobs.xlsx")
-edge_driver_path = "C:\\Users\\stmku\\OneDrive\\Desktop\\coldoc\\job snap\\edgedriver_win64\\msedgedriver.exe"
+edge_driver_path = "D:\\Vinu\\Downloads\\edgedriver_win64\\msedgedriver.exe"
 
 
 def autofill_registration(link):
